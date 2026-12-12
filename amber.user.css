@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Amber for WhatsApp Web
 @namespace    github.com/Firnschnee/whatsapp-amber
-@version      1.0.0
+@version      1.1.0
 @description  Dark WhatsApp Web with the amber palette of FoxOne and BirdOne
 @author       Firnschnee
 @license      MIT
@@ -12,8 +12,10 @@
    (Settings > Chats > Theme). Light mode stays untouched.
 
    Palette (same as the Standard Notes and Spicetify Amber themes):
-     lower    #191919   app wash, navigation bar, chat wallpaper
-     base     #282828   chat list, panels
+     lower    #191919   app wash, chat wallpaper
+     base     #282828   modals, system bubbles
+     panel    #161717   chat list, chat header, composer tray (WhatsApp default)
+     rail     #1d1f1f   navigation rail (WhatsApp default)
      raised   #32302f   menus, composer, incoming bubbles
      deep     #45403d   selected row, emphasised surfaces
      border   #5b524d   outlines
@@ -23,7 +25,7 @@
      accent   #fabd2f   ink on accent: #282828
      accent-2 #d79921   darker accent (pressed, secondary)
      tint     #3d3118   accent-tinted surfaces (chips, avatars)
-     outgoing #4f3c10   own message bubbles
+     outgoing #855d22   own message bubbles
      glow     #fde8b0   light accent (text on tinted surfaces)
      read     #83a598   read receipts
    Status colours are Gruvbox: green #b8bb26, red #fb4934, orange #fe8019.
@@ -62,16 +64,16 @@
     --WDS-background-elevated-wash-inset-RGB: 40, 40, 40;
 
     /* surfaces */
-    --WDS-surface-default: #282828;
-    --WDS-surface-default-RGB: 40, 40, 40;
+    --WDS-surface-default: #161717;
+    --WDS-surface-default-RGB: 22, 23, 23;
     --WDS-surface-emphasized: #32302f;
     --WDS-surface-emphasized-RGB: 50, 48, 47;
     --WDS-surface-elevated-default: #32302f;
     --WDS-surface-elevated-default-RGB: 50, 48, 47;
     --WDS-surface-elevated-emphasized: #45403d;
     --WDS-surface-elevated-emphasized-RGB: 69, 64, 61;
-    --WDS-components-surface-nav-bar: #191919;
-    --WDS-components-surface-nav-bar-RGB: 25, 25, 25;
+    --WDS-components-surface-nav-bar: #1d1f1f;
+    --WDS-components-surface-nav-bar-RGB: 29, 31, 31;
     --WDS-components-active-list-row: #45403d;
     --WDS-components-active-list-row-RGB: 69, 64, 61;
     --WDS-components-filter-surface-selected: #3d3118;
@@ -125,12 +127,12 @@
     --WDS-systems-chat-foreground-wallpaper: rgba(255, 255, 255, .06);
     --WDS-systems-chat-surface-composer: #32302f;
     --WDS-systems-chat-surface-composer-RGB: 50, 48, 47;
-    --WDS-systems-chat-surface-tray: #282828;
-    --WDS-systems-chat-surface-tray-RGB: 40, 40, 40;
+    --WDS-systems-chat-surface-tray: #161717;
+    --WDS-systems-chat-surface-tray-RGB: 22, 23, 23;
     --WDS-systems-bubble-surface-incoming: #32302f;
     --WDS-systems-bubble-surface-incoming-RGB: 50, 48, 47;
-    --WDS-systems-bubble-surface-outgoing: #4f3c10;
-    --WDS-systems-bubble-surface-outgoing-RGB: 79, 60, 16;
+    --WDS-systems-bubble-surface-outgoing: #855d22;
+    --WDS-systems-bubble-surface-outgoing-RGB: 133, 93, 34;
     --WDS-systems-bubble-surface-system: #282828;
     --WDS-systems-bubble-surface-system-RGB: 40, 40, 40;
     --WDS-systems-bubble-surface-e2e: #282828;
@@ -162,8 +164,8 @@
     --WDS-green-500: #d79921;
     --WDS-green-500-RGB: 215, 153, 33;
     --WDS-green-700: #79540e;
-    --WDS-green-750: #4f3c10;
-    --WDS-green-750-RGB: 79, 60, 16;
+    --WDS-green-750: #855d22;
+    --WDS-green-750-RGB: 133, 93, 34;
     --WDS-green-800: #3d3118;
     --WDS-emerald-400: #fabd2f;
     --green-deep: #d79921;
@@ -189,11 +191,11 @@
     --ptt-thumb-outgoing-played: #83a598;
     --ptt-thumb-incoming-played: #83a598;
 
-    --panel-background: #282828;
-    --panel-background-rgb: 40, 40, 40;
+    --panel-background: #161717;
+    --panel-background-rgb: 22, 23, 23;
     --panel-background-deep: #191919;
     --panel-input-background: #32302f;
-    --background-default-rgb: 40, 40, 40;
+    --background-default-rgb: 22, 23, 23;
     --background-default-hover-rgb: 50, 48, 47;
     --app-background-deeper: #191919;
     --empty-state-background: #282828;
@@ -250,7 +252,7 @@
     --x1q1mvnb: rgba(250, 189, 47, .3);
     --x1iibd0y: rgba(250, 189, 47, .6);
     --x16vlhum: #79540e;
-    --xrtte1x: #4f3c10;
+    --xrtte1x: #855d22;
     --xx1f98k: #3d3118;
   }
 
