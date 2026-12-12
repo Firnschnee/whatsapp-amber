@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Amber for WhatsApp Web
 @namespace    github.com/Firnschnee/whatsapp-amber
-@version      1.2.0
+@version      1.2.1
 @description  Dark WhatsApp Web with the amber palette of FoxOne and BirdOne
 @author       Firnschnee
 @license      MIT
@@ -15,7 +15,7 @@
      lower    #191919   app wash, chat wallpaper
      base     #282828   modals, system bubbles
      panel    #161717   chat list, chat header, composer tray (WhatsApp default)
-     rail     #1d1f1f   navigation rail (WhatsApp default, via --navbar-background)
+     rail     #1d1f1f   navigation rail and app frame (WhatsApp default)
      raised   #32302f   menus, composer, incoming bubbles
      deep     #45403d   selected row, emphasised surfaces
      border   #5b524d   outlines
@@ -66,8 +66,8 @@
     /* surfaces */
     --WDS-surface-default: #161717;
     --WDS-surface-default-RGB: 22, 23, 23;
-    --WDS-surface-emphasized: #32302f;
-    --WDS-surface-emphasized-RGB: 50, 48, 47;
+    --WDS-surface-emphasized: #1d1f1f; /* navigation rail and app frame */
+    --WDS-surface-emphasized-RGB: 29, 31, 31;
     --WDS-surface-elevated-default: #32302f;
     --WDS-surface-elevated-default-RGB: 50, 48, 47;
     --WDS-surface-elevated-emphasized: #45403d;
@@ -235,9 +235,6 @@
     --icon-disabled: #7e7166;
     --text-disabled: #7e7166;
     --secondary-rgb: 171, 172, 172;
-
-    /* the navigation rail reads this, not --WDS-components-surface-nav-bar */
-    --navbar-background: #1d1f1f;
   }
 
   /* StyleX default tokens with hashed names, declared on :root. These hashes
