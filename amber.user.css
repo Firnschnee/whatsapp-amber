@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Amber for WhatsApp Web
 @namespace    github.com/Firnschnee/whatsapp-amber
-@version      1.1.0
+@version      1.2.0
 @description  Dark WhatsApp Web with the amber palette of FoxOne and BirdOne
 @author       Firnschnee
 @license      MIT
@@ -15,12 +15,12 @@
      lower    #191919   app wash, chat wallpaper
      base     #282828   modals, system bubbles
      panel    #161717   chat list, chat header, composer tray (WhatsApp default)
-     rail     #1d1f1f   navigation rail (WhatsApp default)
+     rail     #1d1f1f   navigation rail (WhatsApp default, via --navbar-background)
      raised   #32302f   menus, composer, incoming bubbles
      deep     #45403d   selected row, emphasised surfaces
      border   #5b524d   outlines
      disabled #7e7166
-     muted    #b1a28b   secondary text, icons
+     muted    #abacac   secondary text, icons, timestamps
      text     #ffffff
      accent   #fabd2f   ink on accent: #282828
      accent-2 #d79921   darker accent (pressed, secondary)
@@ -82,8 +82,8 @@
     /* content */
     --WDS-content-default: #ffffff;
     --WDS-content-default-RGB: 255, 255, 255;
-    --WDS-content-deemphasized: #b1a28b;
-    --WDS-content-deemphasized-RGB: 177, 162, 139;
+    --WDS-content-deemphasized: #abacac;
+    --WDS-content-deemphasized-RGB: 171, 172, 172;
     --WDS-content-disabled: #7e7166;
     --WDS-content-disabled-RGB: 126, 113, 102;
     --WDS-content-action-default: #ffffff;
@@ -143,8 +143,8 @@
     --WDS-systems-bubble-content-e2e-RGB: 250, 189, 47;
     --WDS-systems-bubble-content-business: #fabd2f;
     --WDS-systems-bubble-content-business-RGB: 250, 189, 47;
-    --WDS-components-message-bubble-typing: #b1a28b;
-    --WDS-components-message-card-stack-ring: #b1a28b;
+    --WDS-components-message-bubble-typing: #abacac;
+    --WDS-components-message-card-stack-ring: #abacac;
 
     /* default avatars: the green one becomes amber */
     --WDS-components-profile-photo-content-green: #fabd2f;
@@ -228,13 +228,16 @@
     --comments-modal-background: #191919;
     --icon-in-cell-frame-background: #191919;
     --video-player-background: #191919;
-    --text-muted: #b1a28b;
-    --intro-secondary: #b1a28b;
-    --primary-muted: #b1a28b;
-    --pill-text: #b1a28b;
+    --text-muted: #abacac;
+    --intro-secondary: #abacac;
+    --primary-muted: #abacac;
+    --pill-text: #abacac;
     --icon-disabled: #7e7166;
     --text-disabled: #7e7166;
-    --secondary-rgb: 177, 162, 139;
+    --secondary-rgb: 171, 172, 172;
+
+    /* the navigation rail reads this, not --WDS-components-surface-nav-bar */
+    --navbar-background: #1d1f1f;
   }
 
   /* StyleX default tokens with hashed names, declared on :root. These hashes
