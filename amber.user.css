@@ -1,0 +1,264 @@
+/* ==UserStyle==
+@name         Amber for WhatsApp Web
+@namespace    github.com/Firnschnee/whatsapp-amber
+@version      1.0.0
+@description  Dark WhatsApp Web with the amber palette of FoxOne and BirdOne
+@author       Firnschnee
+@license      MIT
+==/UserStyle== */
+
+/*
+   Works on top of WhatsApp's own dark theme: set WhatsApp to "Dark"
+   (Settings > Chats > Theme). Light mode stays untouched.
+
+   Palette (same as the Standard Notes and Spicetify Amber themes):
+     lower    #191919   app wash, navigation bar, chat wallpaper
+     base     #282828   chat list, panels
+     raised   #32302f   menus, composer, incoming bubbles
+     deep     #45403d   selected row, emphasised surfaces
+     border   #5b524d   outlines
+     disabled #7e7166
+     muted    #b1a28b   secondary text, icons
+     text     #ffffff
+     accent   #fabd2f   ink on accent: #282828
+     accent-2 #d79921   darker accent (pressed, secondary)
+     tint     #3d3118   accent-tinted surfaces (chips, avatars)
+     outgoing #4f3c10   own message bubbles
+     glow     #fde8b0   light accent (text on tinted surfaces)
+     read     #83a598   read receipts
+   Status colours are Gruvbox: green #b8bb26, red #fb4934, orange #fe8019.
+
+   How WhatsApp themes itself (December 2026):
+   - body gets the class "dark" in dark mode. Legacy variables live on .dark.
+   - The design-system variables (--WDS-*) sit on a wrapper element as a
+     StyleX theme class (doubled class, specificity 0,2,0). Every theme
+     variant carries the companion class .xoeyzqq, which is what this style
+     targets. If colours stop applying after a WhatsApp update, that hash is
+     the first thing to check (search the JS bundle for "WDSDarkTheme").
+   - Every colour has an -RGB twin used inside rgba(). Both are set.
+*/
+
+@-moz-document domain("web.whatsapp.com") {
+
+  body.dark,
+  body.dark .xoeyzqq {
+    /* accent */
+    --WDS-accent: #fabd2f;
+    --WDS-accent-RGB: 250, 189, 47;
+    --WDS-accent-deemphasized: #3d3118;
+    --WDS-accent-deemphasized-RGB: 61, 49, 24;
+    --WDS-accent-emphasized: #fde8b0;
+    --WDS-accent-emphasized-RGB: 253, 232, 176;
+
+    /* backgrounds */
+    --WDS-app-wash: #191919;
+    --WDS-background-wash-plain: #191919;
+    --WDS-background-wash-plain-RGB: 25, 25, 25;
+    --WDS-background-wash-inset: #191919;
+    --WDS-background-wash-inset-RGB: 25, 25, 25;
+    --WDS-background-elevated-wash-plain: #282828;
+    --WDS-background-elevated-wash-plain-RGB: 40, 40, 40;
+    --WDS-background-elevated-wash-inset: #282828;
+    --WDS-background-elevated-wash-inset-RGB: 40, 40, 40;
+
+    /* surfaces */
+    --WDS-surface-default: #282828;
+    --WDS-surface-default-RGB: 40, 40, 40;
+    --WDS-surface-emphasized: #32302f;
+    --WDS-surface-emphasized-RGB: 50, 48, 47;
+    --WDS-surface-elevated-default: #32302f;
+    --WDS-surface-elevated-default-RGB: 50, 48, 47;
+    --WDS-surface-elevated-emphasized: #45403d;
+    --WDS-surface-elevated-emphasized-RGB: 69, 64, 61;
+    --WDS-components-surface-nav-bar: #191919;
+    --WDS-components-surface-nav-bar-RGB: 25, 25, 25;
+    --WDS-components-active-list-row: #45403d;
+    --WDS-components-active-list-row-RGB: 69, 64, 61;
+    --WDS-components-filter-surface-selected: #3d3118;
+    --WDS-components-filter-surface-selected-RGB: 61, 49, 24;
+
+    /* content */
+    --WDS-content-default: #ffffff;
+    --WDS-content-default-RGB: 255, 255, 255;
+    --WDS-content-deemphasized: #b1a28b;
+    --WDS-content-deemphasized-RGB: 177, 162, 139;
+    --WDS-content-disabled: #7e7166;
+    --WDS-content-disabled-RGB: 126, 113, 102;
+    --WDS-content-action-default: #ffffff;
+    --WDS-content-action-default-RGB: 255, 255, 255;
+    --WDS-content-action-emphasized: #fabd2f;
+    --WDS-content-action-emphasized-RGB: 250, 189, 47;
+    --WDS-content-external-link: #fabd2f;
+    --WDS-content-external-link-RGB: 250, 189, 47;
+    --WDS-content-on-accent: #282828;
+    --WDS-content-on-accent-RGB: 40, 40, 40;
+    --WDS-content-inverse: #282828;
+    --WDS-content-inverse-RGB: 40, 40, 40;
+    --WDS-content-read: #83a598;
+    --WDS-content-read-RGB: 131, 165, 152;
+
+    /* lines */
+    --WDS-lines-outline-default: #5b524d;
+    --WDS-lines-outline-default-RGB: 91, 82, 77;
+
+    /* persistent and status colours */
+    --WDS-persistent-always-branded: #fabd2f;
+    --WDS-persistent-always-branded-RGB: 250, 189, 47;
+    --WDS-persistent-activity-indicator: #fabd2f;
+    --WDS-persistent-activity-indicator-RGB: 250, 189, 47;
+    --WDS-secondary-positive: #b8bb26;
+    --WDS-secondary-positive-RGB: 184, 187, 38;
+    --WDS-secondary-positive-deemphasized: #2f3114;
+    --WDS-secondary-positive-deemphasized-RGB: 47, 49, 20;
+    --WDS-secondary-negative: #fb4934;
+    --WDS-secondary-negative-RGB: 251, 73, 52;
+    --WDS-secondary-negative-deemphasized: #3c1f1a;
+    --WDS-secondary-negative-deemphasized-RGB: 60, 31, 26;
+    --WDS-secondary-warning: #fe8019;
+    --WDS-secondary-warning-RGB: 254, 128, 25;
+    --WDS-secondary-warning-deemphasized: #3d2a14;
+    --WDS-secondary-warning-deemphasized-RGB: 61, 42, 20;
+
+    /* chat */
+    --WDS-systems-chat-background-wallpaper: #191919;
+    --WDS-systems-chat-background-wallpaper-RGB: 25, 25, 25;
+    --WDS-systems-chat-foreground-wallpaper: rgba(255, 255, 255, .06);
+    --WDS-systems-chat-surface-composer: #32302f;
+    --WDS-systems-chat-surface-composer-RGB: 50, 48, 47;
+    --WDS-systems-chat-surface-tray: #282828;
+    --WDS-systems-chat-surface-tray-RGB: 40, 40, 40;
+    --WDS-systems-bubble-surface-incoming: #32302f;
+    --WDS-systems-bubble-surface-incoming-RGB: 50, 48, 47;
+    --WDS-systems-bubble-surface-outgoing: #4f3c10;
+    --WDS-systems-bubble-surface-outgoing-RGB: 79, 60, 16;
+    --WDS-systems-bubble-surface-system: #282828;
+    --WDS-systems-bubble-surface-system-RGB: 40, 40, 40;
+    --WDS-systems-bubble-surface-e2e: #282828;
+    --WDS-systems-bubble-surface-e2e-RGB: 40, 40, 40;
+    --WDS-systems-bubble-surface-business: #282828;
+    --WDS-systems-bubble-surface-business-RGB: 40, 40, 40;
+    --WDS-systems-bubble-content-e2e: #fabd2f;
+    --WDS-systems-bubble-content-e2e-RGB: 250, 189, 47;
+    --WDS-systems-bubble-content-business: #fabd2f;
+    --WDS-systems-bubble-content-business-RGB: 250, 189, 47;
+    --WDS-components-message-bubble-typing: #b1a28b;
+    --WDS-components-message-card-stack-ring: #b1a28b;
+
+    /* default avatars: the green one becomes amber */
+    --WDS-components-profile-photo-content-green: #fabd2f;
+    --WDS-components-profile-photo-content-green-RGB: 250, 189, 47;
+    --WDS-components-profile-photo-surface-green: #3d3118;
+    --WDS-components-profile-photo-surface-green-RGB: 61, 49, 24;
+  }
+
+  /* Legacy variables (declared on .dark, i.e. body) and the raw WDS
+     colour ramp (declared on :root). Components that use them directly
+     would otherwise stay green. */
+  html body.dark {
+    --WDS-green-100: #fde8b0;
+    --WDS-green-400: #fabd2f;
+    --WDS-green-450: #fabd2f;
+    --WDS-green-450-RGB: 250, 189, 47;
+    --WDS-green-500: #d79921;
+    --WDS-green-500-RGB: 215, 153, 33;
+    --WDS-green-700: #79540e;
+    --WDS-green-750: #4f3c10;
+    --WDS-green-750-RGB: 79, 60, 16;
+    --WDS-green-800: #3d3118;
+    --WDS-emerald-400: #fabd2f;
+    --green-deep: #d79921;
+    --green-rgb: 250, 189, 47;
+
+    --text-action: #fabd2f;
+    --icon-high-emphasis: #fabd2f;
+    --sender-superpower-title: #fabd2f;
+    --link-alt: #d79921;
+    --badge-pending: #d79921;
+    --status-ring-unread: #fabd2f;
+    --button-bubble: rgba(250, 189, 47, .7);
+    --qc-quantity-label-highlighted-background: #d79921;
+    --audio-progress-incoming: #fabd2f;
+    --audio-progress-outgoing: #fabd2f;
+    --audio-track-outgoing: #79540e;
+    --ptt-green: #fabd2f;
+    --ptt-thumb-incoming-unplayed: #fabd2f;
+    --ptt-waveform-outgoing-unplayed: #a07d3a;
+    --ptt-waveform-outgoing-played: #fde8b0;
+    --spinner-outgoing: #a07d3a;
+    --ptt-blue: #83a598;
+    --ptt-thumb-outgoing-played: #83a598;
+    --ptt-thumb-incoming-played: #83a598;
+
+    --panel-background: #282828;
+    --panel-background-rgb: 40, 40, 40;
+    --panel-background-deep: #191919;
+    --panel-input-background: #32302f;
+    --background-default-rgb: 40, 40, 40;
+    --background-default-hover-rgb: 50, 48, 47;
+    --app-background-deeper: #191919;
+    --empty-state-background: #282828;
+    --modal-backdrop-solid: #282828;
+    --picker-background: #32302f;
+    --pip-player-background: #32302f;
+    --overlay: #191919;
+    --overlay-rgb: 25, 25, 25;
+    --shadow-rgb: 0, 0, 0;
+    --avatar-background: #282828;
+    --avatar-circle-gray-light: #45403d;
+    --button-round-background-inverted: #32302f;
+    --button-reject-background: #32302f;
+    --button-reject-background-hover: #45403d;
+    --chip-button-background: #45403d;
+    --compose-panel-background-hover: #2d2c2b;
+    --cover-image-background: #32302f;
+    --notification-biz-background: #282828;
+    --notification-non-e2e-background: #282828;
+    --bot-suggestion-background-color: #282828;
+    --bot-command-pill-background-color: #32302f;
+    --pill-background: #282828;
+    --poll-modal-footer-background-color: #32302f;
+    --ptt-draft-waveform-background: #45403d;
+    --ptt-ooc-background: #45403d;
+    --multi-skin-tone-picker-emoji-selected-background: #45403d;
+    --qc-button-border: #45403d;
+    --qc-button-border-active: #5b524d;
+    --transient-background: #191919;
+    --comments-modal-background: #191919;
+    --icon-in-cell-frame-background: #191919;
+    --video-player-background: #191919;
+    --text-muted: #b1a28b;
+    --intro-secondary: #b1a28b;
+    --primary-muted: #b1a28b;
+    --pill-text: #b1a28b;
+    --icon-disabled: #7e7166;
+    --text-disabled: #7e7166;
+    --secondary-rgb: 177, 162, 139;
+  }
+
+  /* StyleX default tokens with hashed names, declared on :root. These hashes
+     are the most likely part to change with a WhatsApp update. A stale name
+     does no harm, it just stops applying. */
+  html body.dark {
+    --xs27cii: #fabd2f;
+    --xf1b4ic: #fabd2f;
+    --xxxr93a: #d79921;
+    --x1gezpuq: #3d3118;
+    --x106lone: #fde8b0;
+    --x2lt7i2: #fabd2f;
+    --xzw6rfg: #fabd2f;
+    --x4nsuzh: #d79921;
+    --x1q1mvnb: rgba(250, 189, 47, .3);
+    --x1iibd0y: rgba(250, 189, 47, .6);
+    --x16vlhum: #79540e;
+    --xrtte1x: #4f3c10;
+    --xx1f98k: #3d3118;
+  }
+
+  /* Text selection and scrollbars */
+  body.dark ::selection {
+    background: rgba(250, 189, 47, .35);
+  }
+  body.dark * {
+    scrollbar-color: #45403d transparent;
+  }
+}
